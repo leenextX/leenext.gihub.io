@@ -1,0 +1,457 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b14">
+<meta name="description" content="LEENEXX - Independent Developer. Building software, web applications and AI projects.">
+<title>LEENEXX | Independent Developer</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #080b14;
+  --card: #111827;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #8b5cf6;
+  --cyan: #22d3ee;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, sans-serif;
+  line-height: 1.7;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.container {
+  width: min(1100px, 90%);
+  margin: auto;
+}
+
+/* NAVBAR */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(8,11,20,.85);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid #ffffff12;
+}
+
+.nav-content {
+  height: 72px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.logo span { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.nav-links a:hover { color: white; }
+
+/* HERO */
+.hero {
+  min-height: 590px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  background: var(--accent);
+  filter: blur(180px);
+  opacity: .18;
+  right: 5%;
+  top: 10%;
+}
+
+.hero-content {
+  position: relative;
+  max-width: 750px;
+  padding: 100px 0;
+}
+
+.tag {
+  display: inline-block;
+  border: 1px solid #8b5cf655;
+  color: #c4b5fd;
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(45px, 8vw, 82px);
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -4px;
+}
+
+.gradient {
+  background: linear-gradient(90deg, #a78bfa, #22d3ee);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 600px;
+  margin: 25px 0;
+  font-size: 16px;
+}
+
+.buttons {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 12px 23px;
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: .2s;
+}
+
+.primary {
+  background: var(--accent);
+  color: white;
+}
+
+.secondary {
+  border: 1px solid #ffffff30;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  opacity: .85;
+}
+
+/* SECTIONS */
+section { padding: 85px 0; }
+
+.section-label {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.section-title {
+  font-size: 34px;
+  margin: 10px 0 35px;
+}
+
+/* ABOUT */
+.about-box {
+  background: linear-gradient(135deg,#111827,#101426);
+  border: 1px solid #ffffff12;
+  border-radius: 18px;
+  padding: 35px;
+}
+
+.about-box p { color: var(--muted); }
+
+/* PROJECTS */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.project {
+  background: var(--card);
+  border: 1px solid #ffffff12;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.project:hover {
+  transform: translateY(-7px);
+  border-color: var(--accent);
+}
+
+.project-image {
+  height: 170px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 55px;
+  background: linear-gradient(135deg,#20183d,#102b40);
+}
+
+.project-info { padding: 23px; }
+
+.project-info p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 12px 0 20px;
+  min-height: 65px;
+}
+
+.tech {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.tech span {
+  font-size: 10px;
+  padding: 4px 9px;
+  background: #ffffff0c;
+  border-radius: 5px;
+  color: #c4b5fd;
+}
+
+.project-link {
+  color: var(--cyan);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* SKILLS */
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.skills span {
+  background: #111827;
+  border: 1px solid #ffffff15;
+  padding: 12px 18px;
+  border-radius: 8px;
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+/* CONTACT */
+.contact-box {
+  text-align: center;
+  background: linear-gradient(135deg,#17112e,#102333);
+  border: 1px solid #ffffff15;
+  border-radius: 18px;
+  padding: 55px 20px;
+}
+
+.contact-box p {
+  color: var(--muted);
+  margin: 15px 0 25px;
+}
+
+footer {
+  border-top: 1px solid #ffffff12;
+  text-align: center;
+  padding: 25px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media(max-width: 750px) {
+  .projects { grid-template-columns: 1fr; }
+  .nav-links { gap: 13px; font-size: 12px; }
+  .hero { min-height: 520px; }
+  .hero h1 { letter-spacing: -2px; }
+  section { padding: 60px 0; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="container nav-content">
+    <a class="logo" href="#">LEE<span>NEXX</span></a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero container">
+  <div class="hero-content">
+    <span class="tag">● INDEPENDENT DEVELOPER</span>
+    <h1>Building Ideas.<br>
+    <span class="gradient">Creating Future.</span></h1>
+    <p>
+      Hello, I'm LEENEXX. An independent developer
+      passionate about software development, AI,
+      web technologies and interactive experiences.
+      Turning ideas into real-world digital products.
+    </p>
+    <div class="buttons">
+      <a href="#projects" class="btn primary">Explore Projects ↗</a>
+      <a href="https://github.com/leenextX"
+         target="_blank" rel="noopener"
+         class="btn secondary">GitHub Profile</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="about" class="container">
+  <span class="section-label">01 / ABOUT ME</span>
+  <h2 class="section-title">Who Am I?</h2>
+  <div class="about-box">
+    <p>
+      I'm LEENEXX, an independent developer interested
+      in building modern applications, AI-powered tools,
+      websites and games.
+      <br><br>
+      I enjoy experimenting with new technologies,
+      exploring open-source projects and transforming
+      creative ideas into practical solutions.
+      <br><br>
+      My goal is to continuously learn, build and create
+      technology that makes a difference.
+    </p>
+  </div>
+</section>
+
+<section id="projects" class="container">
+  <span class="section-label">02 / SELECTED WORK</span>
+  <h2 class="section-title">Featured Projects</h2>
+
+  <div class="projects">
+
+    <article class="project">
+      <div class="project-image">🤖</div>
+      <div class="project-info">
+        <h3>ZenAI-TH</h3>
+        <p>
+          An AI platform concept integrating multiple
+          AI models and developer tools into one ecosystem.
+        </p>
+        <div class="tech">
+          <span>AI</span><span>API</span><span>Python</span>
+        </div>
+        <a href="#" class="project-link">Coming Soon ↗</a>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project-image">🚗</div>
+      <div class="project-info">
+        <h3>Garage Simple</h3>
+        <p>
+          A modern garage management system for customer
+          records, vehicle services and business operations.
+        </p>
+        <div class="tech">
+          <span>HTML</span><span>JavaScript</span><span>Web App</span>
+        </div>
+        <a href="#" class="project-link">Coming Soon ↗</a>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project-image">🎮</div>
+      <div class="project-info">
+        <h3>Game Development</h3>
+        <p>
+          Exploring interactive 3D experiences,
+          multiplayer systems and cross-platform games.
+        </p>
+        <div class="tech">
+          <span>Godot</span><span>Unity</span><span>C#</span>
+        </div>
+        <a href="#" class="project-link">Coming Soon ↗</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="skills" class="container">
+  <span class="section-label">03 / TECHNOLOGIES</span>
+  <h2 class="section-title">Skills & Tools</h2>
+
+  <div class="skills">
+    <span>Python</span>
+    <span>JavaScript</span>
+    <span>TypeScript</span>
+    <span>C++</span>
+    <span>HTML5</span>
+    <span>CSS3</span>
+    <span>React</span>
+    <span>Node.js</span>
+    <span>Kotlin</span>
+    <span>Linux</span>
+    <span>Git</span>
+    <span>GitHub</span>
+    <span>Godot</span>
+    <span>Unity</span>
+    <span>AI / LLM</span>
+  </div>
+</section>
+
+<section id="contact" class="container">
+  <div class="contact-box">
+    <span class="section-label">04 / GET IN TOUCH</span>
+    <h2 class="section-title">Let's Build Something.</h2>
+    <p>
+      Interested in collaboration, technology or new ideas?
+      Let's connect.
+    </p>
+    <div class="buttons" style="justify-content:center">
+      <a href="https://github.com/leenextX"
+         target="_blank" rel="noopener"
+         class="btn primary">GitHub ↗</a>
+      <a href="mailto:your-email@example.com"
+         class="btn secondary">Email Me ↗</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  © <span id="year"></span> LEENEXX.
+  Independent Developer. Built with passion.
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
